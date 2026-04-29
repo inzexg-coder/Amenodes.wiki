@@ -495,14 +495,5 @@ Changing the quality is applied immediately after moving the slider. It affects 
 
 10. **Do not be afraid to experiment** – thanks to history (Undo/Redo) and autosave, you can always step back. Try different map configurations, different uncertainty types.
 
----
-
-## 13. Conclusion
-
-Amenodes provides a convenient environment for visual modelling of computations with arrays and metrological formulas. Thanks to support for scalar and array data, as well as powerful mapping capabilities, the system can be used for a wide range of tasks – from educational metrology labs to prototyping signal processing algorithms.
-
-This documentation covers all major aspects: creating and configuring nodes, connections, typical errors, performance optimization. When new node types are added in future versions, the documentation structure can be easily extended – each new node chapter can be added to the nodes section, and a reference included in the table of contents.
-
-For support or to report bugs, please refer to the Issues section of the repository (assuming a GitHub repository exists).
 
 *Documentation is current for the application version of April 26, 2026.*
