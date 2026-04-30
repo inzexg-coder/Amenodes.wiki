@@ -9,6 +9,18 @@ Please choose your preferred language:
 - [🇬🇧 English Documentation](https://github.com/inzexg-coder/Amenodes/wiki/EN)
 - [🇷🇺 Русская документация](https://github.com/inzexg-coder/Amenodes/wiki/RU)
 
+## Quick Start
+
+Get up and running in minutes with minimal setup:
+
+- [🇬🇧 Quick Start (EN)](https://github.com/inzexg-coder/Amenodes/wiki/Quick-Start-EN)
+- [🇷🇺 Быстрый старт (RU)](https://github.com/inzexg-coder/Amenodes/wiki/Quick-Start-RU)
+
+## Update History
+
+All notable changes, new features, and fixes are documented here:
+
+- [Update History](https://github.com/inzexg-coder/Amenodes/wiki/Update-History)
 
 ### 💡 **Note:** The English and Russian versions may have slightly different update schedules. Always refer to the version that matches your language preference for the best experience.
 
