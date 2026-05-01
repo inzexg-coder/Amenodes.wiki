@@ -41,4 +41,15 @@ A release candidate focused on graph integrity control and internal typing.
 - Fixed Map node mode switching: connections using the blue port are now automatically removed when switching away from separate mode
 - Optimized edge rendering using `pointer-events: visibleStroke`
 
-Would you like me to adjust the tone (more technical / more casual), add specific commit hashes or dates, or expand any of the roadmap items?
+### 1.1.0-TYP
+
+Stable release of the type system.
+
+**Fixes since 1.1.0-rc1-TYP:**
+- Fixed UNCERT→NUM conversion errors
+- Corrected WLIST connection validation rules  
+- Improved error message clarity
+- Profiler no longer causes micro-stutters
+- Optimized edge rendering for low-end GPUs
+
+**No breaking changes from 1.0.0.** All RC1 features included.
