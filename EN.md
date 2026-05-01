@@ -1,4 +1,3 @@
-```markdown
 ## Quick Start
 
 A brief guide to get started in 1 minute.
@@ -603,4 +602,3 @@ The system automatically replaces control sequences starting with the `$` symbol
 | `$approx` | ≈ | Approximately equal |
 
 *Documentation is current as of the application version dated April 26, 2026.*
-```
