@@ -109,3 +109,28 @@ Fixes:
 - Fixed edge flickering after node creation
 - Save/load now preserves constant values correctly
 - Undo/Redo works with constant nodes
+
+---
+
+### 1.1.1-rc1-I18N (Internationalization Release Candidate)
+
+A release candidate focused on multi-language support, adding English and Russian translations with dynamic UI updates.
+New Features
+Internationalization (i18n) System:
+- Full language management system with translation subscription pattern
+- Two languages: English (default) and Russian
+- Automatic browser language detection on first visit
+- User language preference saved to localStorage
+- Dynamic UI updates without page reload
+Modal Dialog Fixes:
+- Fixed button callbacks not closing modal windows
+- Added proper close() calls before resolving promises
+- Prevented event bubbling on button clicks
+- Overlay click now triggers default button callback
+Bug Fixed in this RC:
+- Optimization panel showing raw translation keys instead of actual text
+- Node titles not updating when language changes
+- Modal dialog buttons not closing the window
+- Context menu items remaining in old language after switch
+- Group node "Add value" button text not translating
+- Map node mode buttons (Passthrough/Separate output) not translating
