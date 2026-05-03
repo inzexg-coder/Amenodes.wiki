@@ -134,3 +134,27 @@ Bug Fixed in this RC:
 - Context menu items remaining in old language after switch
 - Group node "Add value" button text not translating
 - Map node mode buttons (Passthrough/Separate output) not translating
+
+---
+
+# 1.1.2-INTERVAL (Confidence Interval Node & Critical Bug Fixes
+New node type that multiplies uncertainty by a number:
+- Takes exactly 2 inputs: uncertainty (CalcNode) + number (Number/Constant/Group)
+- Calculates: uncertainty × number
+- Supports arrays (broadcasting)
+- Available in context menu under "Uncertainties"
+Bug Fixes:
+Edge Rendering
+- Fixed edges disappearing after connection
+- Added proper SVG cleanup before re-render
+Constant Node
+- Removed ability to edit values after creation
+- Value now set only at creation time
+Context Menu Positioning
+- Fixed new nodes spawning far away from source
+- Added viewport offset and zoom calculation
+Module Import
+- Removed incorrect EdgeRenderer import from ContextMenu.js
+Graph Validation
+- Added max 2 inputs check for Confidence Interval node
+- Shows error message when trying to connect third input
