@@ -115,18 +115,20 @@ Fixes:
 ### 1.1.1-rc1-I18N (Internationalization Release Candidate)
 
 A release candidate focused on multi-language support, adding English and Russian translations with dynamic UI updates.
-New Features
-Internationalization (i18n) System:
+
+New Features:
 - Full language management system with translation subscription pattern
 - Two languages: English (default) and Russian
 - Automatic browser language detection on first visit
 - User language preference saved to localStorage
 - Dynamic UI updates without page reload
+
 Modal Dialog Fixes:
 - Fixed button callbacks not closing modal windows
 - Added proper close() calls before resolving promises
 - Prevented event bubbling on button clicks
 - Overlay click now triggers default button callback
+
 Bug Fixed in this RC:
 - Optimization panel showing raw translation keys instead of actual text
 - Node titles not updating when language changes
@@ -137,24 +139,112 @@ Bug Fixed in this RC:
 
 ---
 
-# 1.1.2-INTERVAL (Confidence Interval Node & Critical Bug Fixes
+# 1.1.2-INTERVAL (Confidence Interval Node & Critical Bug Fixes)
+
 New node type that multiplies uncertainty by a number:
 - Takes exactly 2 inputs: uncertainty (CalcNode) + number (Number/Constant/Group)
 - Calculates: uncertainty × number
 - Supports arrays (broadcasting)
 - Available in context menu under "Uncertainties"
+
 Bug Fixes:
-Edge Rendering
+
+**Edge Rendering**
 - Fixed edges disappearing after connection
 - Added proper SVG cleanup before re-render
-Constant Node
+
+**Constant Node**
 - Removed ability to edit values after creation
 - Value now set only at creation time
-Context Menu Positioning
+
+**Context Menu Positioning**
 - Fixed new nodes spawning far away from source
 - Added viewport offset and zoom calculation
-Module Import
+
+**Module Import**
 - Removed incorrect EdgeRenderer import from ContextMenu.js
-Graph Validation
+
+**Graph Validation**
 - Added max 2 inputs check for Confidence Interval node
 - Shows error message when trying to connect third input
+
+---
+
+# 1.2.0 (Stable Release)
+
+A major release focused on user interface modernization, full internationalization, and secure CI/CD infrastructure.
+
+### New Features
+
+**Unified Node Menu**
+- Replaced individual toolbar buttons with a single **«+»** button
+- Opens a modal menu with searchable node cards
+- Each node card displays: name, description, author, GitHub link, and FontAwesome icon
+- Node metadata is stored directly in each node file and loaded dynamically
+- Search functionality filters nodes by name, description, and author
+
+**Complete Internationalization (i18n)**
+- Full English language support added (previously partial)
+- Language switcher button in toolbar with dropdown menu
+- All UI elements, node descriptions, and tooltips are fully translated
+- Language preference persists across sessions
+
+**FontAwesome Icons**
+- Replaced all emoji icons with professional FontAwesome icons
+- Improved visual consistency across the interface
+
+### UI/UX Improvements
+
+- Redesigned toolbar layout – only essential controls remain
+- Node menu with smooth animations and responsive design
+- Improved dark theme consistency across all components
+- Better visual feedback for node selection and hover states
+
+### CI/CD Security (Infrastructure)
+
+**Two-Repository Architecture**
+- Main repository (`Amenodes`) – public, contains only source code and a lightweight trigger workflow
+- CI repository (`amenodes-ci`) – private, contains full deployment logic and all secrets
+- This separation prevents unauthorized workflow modifications
+
+**Automated Pull Request Comments**
+- Every PR receives a detailed comment with:
+  - Preview URL
+  - Deployment status (JS syntax, HTML validation)
+  - File change statistics (new, modified, deleted files)
+  - Lines added/deleted count
+  - Author and commit information
+  - Review checklist and red flags
+
+**Safe Production Deployment**
+- Removed `--delete` flag from production deployment
+- Production deploy now only adds/updates files, never deletes existing ones
+- Manual cleanup mode available via `workflow_dispatch` with explicit `cleanup: true`
+
+**Protection Against Accidental Deletion**
+- Excluded sensitive paths: `.git`, `.github`, `preview`, `backups`, `index`, `index.html`
+- Production deploy preserves all existing files on server
+
+**CI Repository Security**
+- Private repository with restricted access
+- All secrets (SFTP credentials, tokens) stored only in CI repository
+- Branch protection rules enforce linear history and block force pushes
+
+### Performance Optimizations
+
+- Added `contain: layout` CSS containment for better render performance
+- Improved virtualization for large graphs (50+ nodes)
+- Design quality slider now affects node menu and optimization panels
+
+### Bug Fixes
+
+- Fixed lftp exclude syntax errors (`--exclude 'pattern'` instead of `--exclude='pattern'`)
+- Fixed YAML parsing issues in GitHub Actions workflows
+- Resolved repository_dispatch connection issues between main and CI repositories
+- Fixed preview deployment path generation for branch names with special characters
+
+### Documentation
+
+- Updated all documentation to reflect new UI and workflow
+- Added detailed CI/CD setup guide
+- Documented two-repository security architecture
